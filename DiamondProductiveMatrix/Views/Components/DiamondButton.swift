@@ -9,10 +9,18 @@ struct DiamondButton: View {
             Image(systemName: icon)
                 .font(.system(size: 16, weight: .semibold))
                 .foregroundStyle(Color.Text.onAccent)
-                .frame(width: 36, height: 36)
-                .background(Color.Accent.brandBlue)
-                .clipShape(DiamondShape())
+                .frame(width: 35, height: 35)
+                .background(
+                    Rectangle()
+                        .fill(Color.Accent.brandBlue)
+                        .cornerRadius(DesignTokens.CornerRadius.xs)
+                        .rotationEffect(.degrees(45))
+                )
                 .cardShadow()
         }
     }
+}
+
+#Preview {
+    DiamondButton(icon: "trash", action: {})
 }

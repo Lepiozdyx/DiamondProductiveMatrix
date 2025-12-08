@@ -34,7 +34,7 @@ struct QuadrantSelectorButton: View {
                     .font(.system(size: 24))
                     .foregroundStyle(Color.Text.primary)
                 
-                VStack(spacing: 4) {
+                VStack(spacing: 2) {
                     Text(quadrant.subtitle)
                         .font(.Theme.pillLabel)
                         .foregroundStyle(Color.Text.primary)
@@ -46,7 +46,7 @@ struct QuadrantSelectorButton: View {
                         .lineLimit(2)
                 }
             }
-            .frame(maxWidth: .infinity)
+            .frame(maxWidth: .infinity, maxHeight: 50)
             .padding(DesignTokens.Spacing.md)
             .background(quadrant.colors.base)
             .cornerRadius(DesignTokens.CornerRadius.lg)
@@ -60,4 +60,9 @@ struct QuadrantSelectorButton: View {
         }
         .buttonStyle(.plain)
     }
+}
+
+#Preview {
+    QuadrantSelector(selectedQuadrant: .constant(Quadrant(rawValue: "")))
+        .padding()
 }

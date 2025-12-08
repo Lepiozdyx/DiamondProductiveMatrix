@@ -9,7 +9,7 @@ struct MainTabView: View {
             MatrixView(taskManager: taskManager)
                 .tabItem {
                     VStack {
-                        Image(systemName: "diamond.fill")
+                        Image(systemName: "diamond")
                             .font(.system(size: 22))
                         Text("Matrix")
                             .font(.Theme.tabBarLabel)

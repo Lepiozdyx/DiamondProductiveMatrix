@@ -15,3 +15,8 @@ struct TaskPillView: View {
             .cornerRadius(12)
     }
 }
+
+#Preview {
+    TaskPillView(task: Task.init(title: "Task", quadrant: .urgentNotImportant))
+        .padding()
+}

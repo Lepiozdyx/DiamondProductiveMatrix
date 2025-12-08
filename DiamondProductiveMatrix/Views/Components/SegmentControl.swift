@@ -48,3 +48,9 @@ struct SegmentButton: View {
         .buttonStyle(.plain)
     }
 }
+
+#Preview {
+    SegmentControl(selectedPeriod: .constant(StatisticsPeriod.week))
+        .padding()
+        .gradientBackground()
+}
