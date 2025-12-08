@@ -1,0 +1,48 @@
+import SwiftUI
+
+struct TaskItemView: View {
+    let task: Task
+    let onMove: () -> Void
+    let onComplete: () -> Void
+    
+    var body: some View {
+        VStack(alignment: .leading, spacing: DesignTokens.Spacing.md) {
+            Text(task.title)
+                .font(.Theme.pillLabel)
+                .foregroundStyle(Color.Text.onAccent)
+                .lineLimit(nil)
+                .fixedSize(horizontal: false, vertical: true)
+            
+            Text("Created on \(DateFormatter.taskDateFormatter.string(from: task.createdAt))")
+                .font(.Theme.caption)
+                .foregroundStyle(Color.Text.muted)
+            
+            HStack(spacing: DesignTokens.Spacing.sm) {
+                Button(action: onMove) {
+                    Text("Move task")
+                        .font(.Theme.smallButtonLabel)
+                        .foregroundStyle(Color.Accent.brandBlue)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, DesignTokens.Spacing.sm)
+                        .background(Color.Background.cardElevated)
+                        .cornerRadius(DesignTokens.CornerRadius.sm)
+                }
+                .buttonStyle(.plain)
+                
+                Button(action: onComplete) {
+                    Text("Complete task")
+                        .font(.Theme.smallButtonLabel)
+                        .foregroundStyle(Color.Accent.brandBlue)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, DesignTokens.Spacing.sm)
+                        .background(Color.Background.cardElevated)
+                        .cornerRadius(DesignTokens.CornerRadius.sm)
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(DesignTokens.Spacing.md)
+        .background(task.quadrant.colors.baseHighlight)
+        .cornerRadius(DesignTokens.CornerRadius.md)
+    }
+}
