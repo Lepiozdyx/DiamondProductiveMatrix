@@ -55,3 +55,4 @@ struct SegmentButton: View {
         .gradientBackground()
 }
 
+

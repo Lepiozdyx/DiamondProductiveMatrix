@@ -24,3 +24,4 @@ enum StatisticsPeriod {
     case month
 }
 
+

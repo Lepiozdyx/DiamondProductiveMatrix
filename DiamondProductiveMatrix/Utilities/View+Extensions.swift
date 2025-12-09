@@ -65,3 +65,4 @@ struct DiamondShape: Shape {
     }
 }
 
+

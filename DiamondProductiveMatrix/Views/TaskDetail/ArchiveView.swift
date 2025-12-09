@@ -86,67 +86,6 @@ struct ArchiveTaskItemView: View {
     }
 }
 
-struct MoveTaskSheet: View {
-    @Environment(\.dismiss) private var dismiss
-    let task: Task
-    let currentQuadrant: Quadrant
-    let onMove: (Quadrant) -> Void
-    
-    @State private var selectedQuadrant: Quadrant?
-    
-    var body: some View {
-        ZStack {
-            Color.Background.root.ignoresSafeArea()
-            
-            VStack(alignment: .leading, spacing: DesignTokens.Spacing.xl) {
-                HStack {
-                    DiamondButton(icon: "xmark") {
-                        dismiss()
-                    }
-                    
-                    Spacer()
-                    
-                    Text("MOVE TASK")
-                        .font(.Theme.sectionSubtitle)
-                        .foregroundStyle(Color.Text.primary)
-                }
-                
-                VStack(alignment: .leading, spacing: DesignTokens.Spacing.md) {
-                    Text("Select new quadrant")
-                        .font(.Theme.body)
-                        .foregroundStyle(Color.Text.secondary)
-                    
-                    QuadrantSelector(selectedQuadrant: $selectedQuadrant)
-                }
-                
-                Spacer()
-                
-                Button(action: moveTask) {
-                    Text("Move")
-                        .font(.Theme.primaryButtonLabel)
-                        .foregroundStyle(Color.Text.onAccent)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 52)
-                        .background(selectedQuadrant != nil ? Color.Accent.brandBlue : Color.State.disabled)
-                        .cornerRadius(DesignTokens.CornerRadius.md)
-                        .cardShadow()
-                }
-                .disabled(selectedQuadrant == nil)
-                .buttonStyle(.plain)
-            }
-            .padding(DesignTokens.Layout.horizontalPadding)
-            .padding(.top, DesignTokens.Layout.verticalPaddingTop)
-            .padding(.bottom, DesignTokens.Layout.verticalPaddingBottom)
-        }
-        .gradientBackground()
-    }
-    
-    private func moveTask() {
-        guard let newQuadrant = selectedQuadrant else { return }
-        onMove(newQuadrant)
-    }
-}
-
 #Preview("ArchiveView") {
     NavigationStack {
         ArchiveView(quadrant: .urgentImportant)
@@ -176,13 +115,5 @@ struct MoveTaskSheet: View {
     }
     .padding()
     .gradientBackground()
-}
-
-#Preview("MoveTaskSheet") {
-    MoveTaskSheet(
-        task: Task(title: "Sample task", quadrant: .urgentImportant),
-        currentQuadrant: .urgentImportant,
-        onMove: { _ in }
-    )
 }
 

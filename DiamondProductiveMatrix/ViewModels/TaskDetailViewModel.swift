@@ -6,7 +6,6 @@ class TaskDetailViewModel {
     var taskManager: TaskManager
     var quadrant: Quadrant
     var showingArchive = false
-    var showingMoveSheet = false
     var selectedTask: Task?
     
     init(taskManager: TaskManager, quadrant: Quadrant) {

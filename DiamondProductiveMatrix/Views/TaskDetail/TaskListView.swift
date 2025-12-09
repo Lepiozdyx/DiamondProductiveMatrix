@@ -67,12 +67,22 @@ struct TaskListView: View {
                 }
             }
         }
-        .sheet(isPresented: $showingMoveSheet) {
-            if let task = selectedTask {
-                MoveTaskSheet(task: task, currentQuadrant: quadrant) { newQuadrant in
-                    viewModel.moveTask(task, to: newQuadrant)
-                    showingMoveSheet = false
+        .confirmationDialog(
+            "Move Task",
+            isPresented: $showingMoveSheet,
+            titleVisibility: .visible
+        ) {
+            ForEach(Quadrant.allCases.filter { $0 != quadrant }) { targetQuadrant in
+                Button(targetQuadrant.title) {
+                    if let task = selectedTask {
+                        viewModel.moveTask(task, to: targetQuadrant)
+                    }
                 }
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            if let task = selectedTask {
+                Text("Move '\(task.title)' to another quadrant")
             }
         }
         .navigationDestination(isPresented: $showingArchive) {
