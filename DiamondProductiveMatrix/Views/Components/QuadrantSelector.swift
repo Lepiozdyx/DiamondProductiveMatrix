@@ -63,6 +63,8 @@ struct QuadrantSelectorButton: View {
 }
 
 #Preview {
-    QuadrantSelector(selectedQuadrant: .constant(Quadrant(rawValue: "")))
+    QuadrantSelector(selectedQuadrant: .constant(.urgentImportant))
         .padding()
+        .gradientBackground()
 }
+

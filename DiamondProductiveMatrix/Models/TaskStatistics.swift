@@ -23,3 +23,4 @@ enum StatisticsPeriod {
     case week
     case month
 }
+

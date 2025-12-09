@@ -22,3 +22,13 @@ struct FloatingAddButton: View {
         .buttonStyle(.plain)
     }
 }
+
+#Preview {
+    ZStack {
+        Color.Background.root
+            .ignoresSafeArea()
+        
+        FloatingAddButton(action: {})
+    }
+}
+

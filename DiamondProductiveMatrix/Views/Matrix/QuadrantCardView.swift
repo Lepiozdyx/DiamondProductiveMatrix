@@ -16,22 +16,27 @@ struct QuadrantCardView: View {
                     Text(quadrant.subtitle)
                         .font(.Theme.sectionSubtitle)
                         .foregroundStyle(Color.Text.primary)
+                        .lineLimit(1)
                 }
                 
                 Text(quadrant.description)
                     .font(.Theme.caption)
                     .foregroundStyle(Color.Text.muted)
                     .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
                 
-                Spacer()
-                
-                VStack(spacing: DesignTokens.Spacing.sm) {
-                    ForEach(tasks.prefix(3)) { task in
-                        TaskPillView(task: task)
+                if tasks.isEmpty {
+                    Spacer()
+                } else {
+                    VStack(spacing: DesignTokens.Spacing.xs) {
+                        ForEach(tasks.prefix(3)) { task in
+                            TaskPillView(task: task)
+                        }
                     }
+                    .padding(.top, DesignTokens.Spacing.xs)
                 }
                 
-                Spacer()
+                Spacer(minLength: 8)
                 
                 HStack {
                     Text("See More")
@@ -44,7 +49,7 @@ struct QuadrantCardView: View {
                 }
             }
             .padding(DesignTokens.Spacing.lg)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .frame(maxWidth: .infinity, alignment: .topLeading)
             .background(quadrant.colors.base)
             .cornerRadius(DesignTokens.CornerRadius.lg)
             .overlay(
@@ -56,3 +61,30 @@ struct QuadrantCardView: View {
         .buttonStyle(.plain)
     }
 }
+
+#Preview {
+    let tasks = [
+        Task(title: "Complete project documentation", quadrant: .urgentImportant),
+        Task(title: "Review code", quadrant: .urgentImportant),
+        Task(title: "Team meeting", quadrant: .urgentImportant)
+    ]
+    
+    return VStack(spacing: 16) {
+        QuadrantCardView(
+            quadrant: .urgentImportant,
+            tasks: tasks,
+            onTap: {}
+        )
+        .frame(height: 200)
+        
+        QuadrantCardView(
+            quadrant: .notUrgentImportant,
+            tasks: [],
+            onTap: {}
+        )
+        .frame(height: 200)
+    }
+    .padding()
+    .gradientBackground()
+}
+

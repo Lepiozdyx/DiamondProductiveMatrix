@@ -12,3 +12,4 @@ extension Font {
         static let primaryButtonLabel = Font.system(size: 17, weight: .semibold, design: .rounded)
     }
 }
+

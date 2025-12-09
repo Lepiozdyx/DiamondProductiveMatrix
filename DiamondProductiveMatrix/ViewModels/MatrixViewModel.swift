@@ -18,3 +18,4 @@ class MatrixViewModel {
         taskManager.tasks(for: quadrant).count
     }
 }
+

@@ -69,3 +69,26 @@ struct DonutChartView: View {
         }
     }
 }
+
+#Preview {
+    let stats = TaskStatistics(
+        totalCompleted: 42,
+        byQuadrant: [
+            .urgentImportant: 12,
+            .notUrgentImportant: 18,
+            .urgentNotImportant: 8,
+            .notUrgentNotImportant: 4
+        ],
+        weeklyData: [],
+        monthlyData: []
+    )
+    
+    return DonutChartView(
+        statistics: stats,
+        selectedQuadrant: nil,
+        onQuadrantTap: { _ in }
+    )
+    .padding()
+    .gradientBackground()
+}
+

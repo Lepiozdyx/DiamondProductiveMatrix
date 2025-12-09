@@ -55,3 +55,9 @@ struct StatisticsView: View {
         }
     }
 }
+
+#Preview {
+    StatisticsView(taskManager: TaskManager())
+        .environment(TaskManager())
+}
+

@@ -80,3 +80,34 @@ struct LineChartView: View {
         }
     }
 }
+
+#Preview("With Data") {
+    let calendar = Calendar.current
+    let today = Date()
+    let data = (0..<7).map { day in
+        DayData(
+            date: calendar.date(byAdding: .day, value: day, to: today.startOfWeek()) ?? today,
+            count: Int.random(in: 0...10)
+        )
+    }
+    
+    return LineChartView(data: data, period: .week)
+        .padding()
+        .gradientBackground()
+}
+
+#Preview("Empty Data") {
+    let calendar = Calendar.current
+    let today = Date()
+    let data = (0..<7).map { day in
+        DayData(
+            date: calendar.date(byAdding: .day, value: day, to: today.startOfWeek()) ?? today,
+            count: 0
+        )
+    }
+    
+    return LineChartView(data: data, period: .week)
+        .padding()
+        .gradientBackground()
+}
+

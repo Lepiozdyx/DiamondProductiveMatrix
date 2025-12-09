@@ -46,3 +46,22 @@ struct TaskItemView: View {
         .cornerRadius(DesignTokens.CornerRadius.md)
     }
 }
+
+#Preview {
+    VStack(spacing: 16) {
+        TaskItemView(
+            task: Task(title: "Complete project documentation", quadrant: .urgentImportant),
+            onMove: {},
+            onComplete: {}
+        )
+        
+        TaskItemView(
+            task: Task(title: "Review code changes and provide feedback to the team", quadrant: .notUrgentImportant),
+            onMove: {},
+            onComplete: {}
+        )
+    }
+    .padding()
+    .gradientBackground()
+}
+

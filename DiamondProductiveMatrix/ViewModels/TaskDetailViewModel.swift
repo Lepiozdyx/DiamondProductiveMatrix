@@ -30,3 +30,4 @@ class TaskDetailViewModel {
         taskManager.completeTask(task)
     }
 }
+

@@ -146,3 +146,43 @@ struct MoveTaskSheet: View {
         onMove(newQuadrant)
     }
 }
+
+#Preview("ArchiveView") {
+    NavigationStack {
+        ArchiveView(quadrant: .urgentImportant)
+            .environment(TaskManager())
+    }
+}
+
+#Preview("ArchiveTaskItemView") {
+    VStack(spacing: 16) {
+        ArchiveTaskItemView(
+            task: Task(
+                title: "Complete project documentation",
+                quadrant: .urgentImportant,
+                completedAt: Date(),
+                isCompleted: true
+            )
+        )
+        
+        ArchiveTaskItemView(
+            task: Task(
+                title: "Review and refactor code",
+                quadrant: .notUrgentImportant,
+                completedAt: Date().addingTimeInterval(-86400),
+                isCompleted: true
+            )
+        )
+    }
+    .padding()
+    .gradientBackground()
+}
+
+#Preview("MoveTaskSheet") {
+    MoveTaskSheet(
+        task: Task(title: "Sample task", quadrant: .urgentImportant),
+        currentQuadrant: .urgentImportant,
+        onMove: { _ in }
+    )
+}
+

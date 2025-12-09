@@ -87,3 +87,9 @@ struct NewTaskSheet: View {
         dismiss()
     }
 }
+
+#Preview {
+    NewTaskSheet()
+        .environment(TaskManager())
+}
+

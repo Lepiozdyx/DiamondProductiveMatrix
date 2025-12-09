@@ -17,6 +17,13 @@ struct TaskPillView: View {
 }
 
 #Preview {
-    TaskPillView(task: Task.init(title: "Task", quadrant: .urgentNotImportant))
-        .padding()
+    VStack(spacing: 8) {
+        TaskPillView(task: Task(title: "Complete project documentation", quadrant: .urgentImportant))
+        TaskPillView(task: Task(title: "Review code", quadrant: .notUrgentImportant))
+        TaskPillView(task: Task(title: "Team meeting", quadrant: .urgentNotImportant))
+        TaskPillView(task: Task(title: "Check emails", quadrant: .notUrgentNotImportant))
+    }
+    .padding()
+    .gradientBackground()
 }
+

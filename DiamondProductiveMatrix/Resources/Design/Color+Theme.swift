@@ -96,3 +96,4 @@ extension QuadrantColors {
         pill: Color(hex: "#7A7D82")
     )
 }
+

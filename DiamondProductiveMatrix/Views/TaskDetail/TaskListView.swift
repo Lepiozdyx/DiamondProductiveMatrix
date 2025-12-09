@@ -83,3 +83,11 @@ struct TaskListView: View {
         }
     }
 }
+
+#Preview {
+    NavigationStack {
+        TaskListView(quadrant: .urgentImportant)
+            .environment(TaskManager())
+    }
+}
+

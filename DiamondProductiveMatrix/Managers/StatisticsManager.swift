@@ -78,3 +78,4 @@ class StatisticsManager {
         return range?.count ?? 30
     }
 }
+

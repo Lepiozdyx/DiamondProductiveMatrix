@@ -10,8 +10,8 @@ struct MatrixView: View {
     }
     
     let columns = [
-        GridItem(.flexible(), spacing: DesignTokens.Grid.columnSpacing),
-        GridItem(.flexible(), spacing: DesignTokens.Grid.columnSpacing)
+        GridItem(.flexible(minimum: 150), spacing: DesignTokens.Grid.columnSpacing),
+        GridItem(.flexible(minimum: 150), spacing: DesignTokens.Grid.columnSpacing)
     ]
     
     var body: some View {
@@ -40,7 +40,7 @@ struct MatrixView: View {
                                         selectedQuadrant = quadrant
                                     }
                                 )
-                                .aspectRatio(DesignTokens.Grid.cardAspectRatio, contentMode: .fill)
+                                .frame(height: 200)
                             }
                         }
                         .padding(.horizontal, DesignTokens.Layout.horizontalPadding)
@@ -64,3 +64,9 @@ struct MatrixView: View {
         }
     }
 }
+
+#Preview {
+    MatrixView(taskManager: TaskManager())
+        .environment(TaskManager())
+}
+

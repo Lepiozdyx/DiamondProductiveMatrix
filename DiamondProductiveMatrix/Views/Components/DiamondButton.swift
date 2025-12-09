@@ -22,5 +22,12 @@ struct DiamondButton: View {
 }
 
 #Preview {
-    DiamondButton(icon: "trash", action: {})
+    HStack(spacing: 16) {
+        DiamondButton(icon: "trash", action: {})
+        DiamondButton(icon: "xmark", action: {})
+        DiamondButton(icon: "chevron.left", action: {})
+    }
+    .padding()
+    .gradientBackground()
 }
+
