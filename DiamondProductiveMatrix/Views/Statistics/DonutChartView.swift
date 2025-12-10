@@ -17,19 +17,14 @@ struct DonutChartView: View {
             Chart(chartData, id: \.quadrant) { item in
                 SectorMark(
                     angle: .value("Count", item.count),
-                    innerRadius: .ratio(0.45),
-                    outerRadius: .ratio(0.9),
+                    innerRadius: .ratio(0.5),
+                    outerRadius: .ratio(1),
                     angularInset: 2
                 )
                 .foregroundStyle(item.quadrant.colors.border)
-                .opacity(selectedQuadrant == nil || selectedQuadrant == item.quadrant ? 1.0 : 0.3)
+                .opacity(selectedQuadrant == nil || selectedQuadrant == item.quadrant ? 1.0 : 0.2)
             }
             .frame(height: 200)
-            .chartBackground { _ in
-                Circle()
-                    .fill(Color.Background.card)
-                    .frame(width: 90, height: 90)
-            }
             
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: DesignTokens.Spacing.md) {
                 ForEach(Quadrant.allCases) { quadrant in

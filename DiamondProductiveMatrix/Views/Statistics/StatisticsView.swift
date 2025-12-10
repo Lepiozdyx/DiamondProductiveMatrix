@@ -39,10 +39,16 @@ struct StatisticsView: View {
                         )
                     }
                     
-                    LineChartView(
-                        data: viewModel.chartData(),
-                        period: viewModel.period
-                    )
+                    VStack(alignment: .leading, spacing: DesignTokens.Spacing.md) {
+                        Text("Execution Schedule")
+                            .font(.Theme.sectionSubtitle)
+                            .foregroundStyle(Color.Text.primary)
+                        
+                        LineChartView(
+                            data: viewModel.chartData(),
+                            period: viewModel.period
+                        )
+                    }
                 }
                 .padding(DesignTokens.Layout.horizontalPadding)
             }

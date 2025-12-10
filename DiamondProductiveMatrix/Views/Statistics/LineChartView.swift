@@ -7,10 +7,6 @@ struct LineChartView: View {
     
     var body: some View {
         VStack(alignment: .leading, spacing: DesignTokens.Spacing.md) {
-            Text("Execution Schedule")
-                .font(.Theme.sectionSubtitle)
-                .foregroundStyle(Color.Text.primary)
-            
             if data.allSatisfy({ $0.count == 0 }) {
                 VStack(spacing: DesignTokens.Spacing.md) {
                     Image(systemName: "chart.line.uptrend.xyaxis")
@@ -93,7 +89,6 @@ struct LineChartView: View {
     
     return LineChartView(data: data, period: .week)
         .padding()
-        .gradientBackground()
 }
 
 #Preview("Empty Data") {
@@ -108,6 +103,4 @@ struct LineChartView: View {
     
     return LineChartView(data: data, period: .week)
         .padding()
-        .gradientBackground()
 }
-
