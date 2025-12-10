@@ -23,6 +23,32 @@ struct DonutChartView: View {
                 )
                 .foregroundStyle(item.quadrant.colors.border)
                 .opacity(selectedQuadrant == nil || selectedQuadrant == item.quadrant ? 1.0 : 0.2)
+                .annotation(position: .overlay) {
+                    if item.count > 0 {
+                        Image("\(item.quadrant.icon)")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(height: 20)
+                    }
+                }
+            }
+            .chartBackground { _ in
+                VStack(spacing: 4) {
+                    if let selected = selectedQuadrant,
+                       let count = statistics.byQuadrant[selected] {
+                        Text("\(count)")
+                            .font(Font.Theme.sectionSubtitle)
+                            .foregroundStyle(selected.colors.baseHighlight)
+                    } else {
+                        Text("\(statistics.totalCompleted)")
+                            .font(Font.Theme.sectionSubtitle)
+                            .foregroundStyle(Color.Text.primary)
+                        
+                        Text("Total")
+                            .font(.Theme.caption)
+                            .foregroundStyle(Color.Text.secondary)
+                    }
+                }
             }
             .frame(height: 200)
             

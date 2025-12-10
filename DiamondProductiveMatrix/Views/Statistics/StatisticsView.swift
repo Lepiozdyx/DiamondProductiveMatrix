@@ -52,6 +52,7 @@ struct StatisticsView: View {
                 }
                 .padding(DesignTokens.Layout.horizontalPadding)
             }
+            .scrollIndicators(.hidden)
             .gradientBackground()
         }
         .onAppear {
