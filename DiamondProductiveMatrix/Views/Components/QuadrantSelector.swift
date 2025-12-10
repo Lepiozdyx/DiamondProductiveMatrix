@@ -29,22 +29,18 @@ struct QuadrantSelectorButton: View {
     
     var body: some View {
         Button(action: action) {
-            VStack(spacing: DesignTokens.Spacing.sm) {
-                Image(systemName: quadrant.icon)
-                    .font(.system(size: 24))
+            HStack(spacing: DesignTokens.Spacing.sm) {
+                Image(quadrant.icon)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(height: 25)
                     .foregroundStyle(Color.Text.primary)
                 
-                VStack(spacing: 2) {
-                    Text(quadrant.subtitle)
-                        .font(.Theme.pillLabel)
-                        .foregroundStyle(Color.Text.primary)
-                    
-                    Text(quadrant.description)
-                        .font(.Theme.caption)
-                        .foregroundStyle(Color.Text.muted)
-                        .multilineTextAlignment(.center)
-                        .lineLimit(2)
-                }
+                Text(quadrant.title)
+                    .font(.Theme.pillLabel)
+                    .foregroundStyle(Color.Text.primary)
+                
+                Spacer()
             }
             .frame(maxWidth: .infinity, maxHeight: 50)
             .padding(DesignTokens.Spacing.md)
@@ -53,8 +49,8 @@ struct QuadrantSelectorButton: View {
             .overlay(
                 RoundedRectangle(cornerRadius: DesignTokens.CornerRadius.lg)
                     .stroke(
-                        isSelected ? Color.Accent.brandBlue : Color.clear,
-                        lineWidth: isSelected ? 2 : 0
+                        quadrant.colors.border,
+                        lineWidth: isSelected ? 4 : 1
                     )
             )
         }

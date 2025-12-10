@@ -45,8 +45,6 @@ struct StatisticsView: View {
                     )
                 }
                 .padding(DesignTokens.Layout.horizontalPadding)
-                .padding(.top, DesignTokens.Layout.verticalPaddingTop)
-                .padding(.bottom, DesignTokens.Layout.verticalPaddingBottom)
             }
             .gradientBackground()
         }

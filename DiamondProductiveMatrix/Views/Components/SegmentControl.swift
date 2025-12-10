@@ -32,16 +32,16 @@ struct SegmentButton: View {
         Button(action: action) {
             Text(title)
                 .font(.Theme.smallButtonLabel)
-                .foregroundStyle(isSelected ? Color.Text.onAccent : Color.Text.secondary)
+                .foregroundStyle(Color.Text.onAccent)
                 .frame(maxWidth: .infinity)
-                .frame(height: 44)
-                .background(isSelected ? Color.clear : Color.Background.card)
+                .frame(height: 38)
+                .background(Color.Background.card)
                 .cornerRadius(DesignTokens.CornerRadius.md)
                 .overlay(
                     RoundedRectangle(cornerRadius: DesignTokens.CornerRadius.md)
                         .stroke(
                             isSelected ? Color.Accent.brandBlue : Color.clear,
-                            lineWidth: isSelected ? 2 : 0
+                            lineWidth: isSelected ? 3 : 0
                         )
                 )
         }

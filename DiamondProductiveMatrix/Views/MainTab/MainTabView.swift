@@ -9,8 +9,10 @@ struct MainTabView: View {
             MatrixView(taskManager: taskManager)
                 .tabItem {
                     VStack {
-                        Image(systemName: "diamond")
-                            .font(.system(size: 22))
+                        Image(.listIcon)
+                            .resizable()
+                            .renderingMode(.template)
+
                         Text("Matrix")
                             .font(.Theme.tabBarLabel)
                     }
@@ -20,8 +22,10 @@ struct MainTabView: View {
             StatisticsView(taskManager: taskManager)
                 .tabItem {
                     VStack {
-                        Image(systemName: "chart.bar.fill")
-                            .font(.system(size: 22))
+                        Image(.chartIcon)
+                            .resizable()
+                            .renderingMode(.template)
+                        
                         Text("Statistics")
                             .font(.Theme.tabBarLabel)
                     }

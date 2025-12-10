@@ -28,7 +28,8 @@ struct MatrixView: View {
                             .font(.Theme.body)
                             .foregroundStyle(Color.Text.secondary)
                     }
-                    .padding(.horizontal, DesignTokens.Layout.horizontalPadding)
+                    
+                    Spacer()
                     
                     ZStack {
                         LazyVGrid(columns: columns, spacing: DesignTokens.Grid.rowSpacing) {
@@ -40,10 +41,8 @@ struct MatrixView: View {
                                         selectedQuadrant = quadrant
                                     }
                                 )
-                                .frame(height: 200)
                             }
                         }
-                        .padding(.horizontal, DesignTokens.Layout.horizontalPadding)
                         
                         FloatingAddButton {
                             viewModel.showingNewTask = true
@@ -52,7 +51,7 @@ struct MatrixView: View {
                     
                     Spacer()
                 }
-                .padding(.top, DesignTokens.Layout.verticalPaddingTop)
+                .padding(DesignTokens.Layout.horizontalPadding)
             }
             .gradientBackground()
             .sheet(isPresented: $viewModel.showingNewTask) {

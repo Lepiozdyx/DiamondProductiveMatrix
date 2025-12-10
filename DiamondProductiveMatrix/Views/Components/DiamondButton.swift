@@ -12,8 +12,14 @@ struct DiamondButton: View {
                 .frame(width: 35, height: 35)
                 .background(
                     Rectangle()
-                        .fill(Color.Accent.brandBlue)
+                        .fill(Color.Accent.brandBlueDark)
                         .cornerRadius(DesignTokens.CornerRadius.xs)
+                        .overlay {
+                            Rectangle()
+                                .fill(Color.Accent.brandBlue)
+                                .cornerRadius(DesignTokens.CornerRadius.xs)
+                                .padding(4)
+                        }
                         .rotationEffect(.degrees(45))
                 )
                 .cardShadow()

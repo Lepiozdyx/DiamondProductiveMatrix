@@ -4,7 +4,7 @@ extension Color {
     enum Background {
         static let root = Color(hex: "#05060B")
         static let rootAlt = Color(hex: "#101522")
-        static let card = Color(hex: "#181B23")
+        static let card = Color(hex: "#2E2E2F")
         static let cardElevated = Color(hex: "#1F232E")
         static let input = Color(hex: "#20232D")
         static let tabBar = Color(hex: "#181B23")
@@ -21,9 +21,9 @@ extension Color {
     }
     
     enum Accent {
-        static let brandBlue = Color(hex: "#00C3FF")
-        static let brandBlueDark = Color(hex: "#0076A3")
-        static let brandYellow = Color(hex: "#FFD93B")
+        static let brandBlue = Color(hex: "#0090DE")
+        static let brandBlueDark = Color(hex: "#006CA7")
+        static let brandYellow = Color(hex: "#FFE100")
         static let success = Color(hex: "#32D74B")
         static let danger = Color(hex: "#FF453A")
         static let info = Color(hex: "#0A84FF")

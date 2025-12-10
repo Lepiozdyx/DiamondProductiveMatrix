@@ -40,7 +40,7 @@ struct DonutChartView: View {
                                 .frame(width: 12, height: 12)
                             
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(quadrant.subtitle)
+                                Text(quadrant.title)
                                     .font(.Theme.caption)
                                     .foregroundStyle(Color.Text.secondary)
                                     .lineLimit(1)

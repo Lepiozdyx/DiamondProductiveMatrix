@@ -15,7 +15,7 @@ enum DesignTokens {
     enum CornerRadius {
         static let xs: CGFloat = 6
         static let sm: CGFloat = 10
-        static let md: CGFloat = 14
+        static let md: CGFloat = 7
         static let lg: CGFloat = 18
         static let pill: CGFloat = 999
     }
@@ -57,7 +57,7 @@ enum DesignTokens {
     }
     
     enum Layout {
-        static let horizontalPadding: CGFloat = 24
+        static let horizontalPadding: CGFloat = 16
         static let verticalPaddingTop: CGFloat = 24
         static let verticalPaddingBottom: CGFloat = 24
         static let maxContentWidth: CGFloat = 600

@@ -21,42 +21,29 @@ enum Quadrant: String, Codable, CaseIterable, Identifiable {
         }
     }
     
-    var subtitle: String {
-        switch self {
-        case .urgentImportant:
-            return "Do it now"
-        case .notUrgentImportant:
-            return "Schedule it"
-        case .urgentNotImportant:
-            return "Delegate it"
-        case .notUrgentNotImportant:
-            return "Delete it"
-        }
-    }
-    
     var description: String {
         switch self {
         case .urgentImportant:
-            return "Crises, burning deadlines"
+            return "What 3 tasks will make the day successful?"
         case .notUrgentImportant:
-            return "Strategic planning, development"
+            return "Invest in the future."
         case .urgentNotImportant:
-            return "Distractions, others' priorities"
+            return "If <2 min - do it now!"
         case .notUrgentNotImportant:
-            return "Time wasters, trivial matters"
+            return "Minimize or remove!"
         }
     }
     
     var icon: String {
         switch self {
         case .urgentImportant:
-            return "exclamationmark.triangle.fill"
+            return "ui_Icon"
         case .notUrgentImportant:
-            return "diamond.fill"
+            return "nui_Icon"
         case .urgentNotImportant:
-            return "bolt.fill"
+            return "uni_Icon"
         case .notUrgentNotImportant:
-            return "questionmark.circle.fill"
+            return "nuni_Icon"
         }
     }
     

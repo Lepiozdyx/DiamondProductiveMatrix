@@ -1,19 +1,29 @@
 import SwiftUI
 
 struct QuadrantCardView: View {
+    private enum Constants {
+        static let maxVisibleTasks = 4
+    }
+    
     let quadrant: Quadrant
     let tasks: [Task]
     let onTap: () -> Void
+    
+    private var visibleTasks: [Task] {
+        Array(tasks.prefix(Constants.maxVisibleTasks))
+    }
     
     var body: some View {
         Button(action: onTap) {
             VStack(alignment: .leading, spacing: DesignTokens.Spacing.sm) {
                 HStack(spacing: DesignTokens.Spacing.sm) {
-                    Image(systemName: quadrant.icon)
-                        .font(.system(size: 18))
+                    Image(quadrant.icon)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(height: 25)
                         .foregroundStyle(quadrant.colors.border)
                     
-                    Text(quadrant.subtitle)
+                    Text(quadrant.title)
                         .font(.Theme.sectionSubtitle)
                         .foregroundStyle(Color.Text.primary)
                         .lineLimit(1)
@@ -25,18 +35,16 @@ struct QuadrantCardView: View {
                     .lineLimit(2)
                     .fixedSize(horizontal: false, vertical: true)
                 
-                if tasks.isEmpty {
-                    Spacer()
-                } else {
+                if !visibleTasks.isEmpty {
                     VStack(spacing: DesignTokens.Spacing.xs) {
-                        ForEach(tasks.prefix(3)) { task in
+                        ForEach(visibleTasks) { task in
                             TaskPillView(task: task)
                         }
                     }
                     .padding(.top, DesignTokens.Spacing.xs)
                 }
                 
-                Spacer(minLength: 8)
+                Spacer(minLength: 0)
                 
                 HStack {
                     Text("See More")
@@ -49,7 +57,7 @@ struct QuadrantCardView: View {
                 }
             }
             .padding(DesignTokens.Spacing.lg)
-            .frame(maxWidth: .infinity, alignment: .topLeading)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .background(quadrant.colors.base)
             .cornerRadius(DesignTokens.CornerRadius.lg)
             .overlay(
@@ -75,14 +83,12 @@ struct QuadrantCardView: View {
             tasks: tasks,
             onTap: {}
         )
-        .frame(height: 200)
         
         QuadrantCardView(
             quadrant: .notUrgentImportant,
             tasks: [],
             onTap: {}
         )
-        .frame(height: 200)
     }
     .padding()
     .gradientBackground()
