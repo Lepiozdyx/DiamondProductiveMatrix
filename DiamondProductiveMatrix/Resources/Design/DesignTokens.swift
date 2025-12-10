@@ -43,7 +43,7 @@ enum DesignTokens {
         
         static let floatingAction = Style(
             color: Color(red: 0, green: 0, blue: 0, opacity: 0.55),
-            radius: 24,
+            radius: 14,
             x: 0,
             y: 14
         )

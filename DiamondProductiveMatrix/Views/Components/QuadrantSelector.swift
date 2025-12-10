@@ -39,10 +39,8 @@ struct QuadrantSelectorButton: View {
                 Text(quadrant.title)
                     .font(.Theme.pillLabel)
                     .foregroundStyle(Color.Text.primary)
-                
-                Spacer()
             }
-            .frame(maxWidth: .infinity, maxHeight: 50)
+            .frame(maxWidth: .infinity, maxHeight: 50, alignment: .leading)
             .padding(DesignTokens.Spacing.md)
             .background(quadrant.colors.base)
             .cornerRadius(DesignTokens.CornerRadius.lg)

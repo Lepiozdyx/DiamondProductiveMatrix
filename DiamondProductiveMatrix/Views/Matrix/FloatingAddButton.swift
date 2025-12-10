@@ -5,30 +5,36 @@ struct FloatingAddButton: View {
     
     var body: some View {
         Button(action: action) {
-            VStack(spacing: 6) {
+            VStack(spacing: 2) {
                 Image(systemName: "plus")
-                    .font(.system(size: 24, weight: .semibold))
+                    .font(.Theme.screenTitle)
                     .foregroundStyle(Color.Text.onAccent)
-                    .frame(width: 96, height: 96)
-                    .background(Color.Accent.brandBlue)
-                    .clipShape(DiamondShape())
-                    .floatingActionShadow()
+                    
                 
                 Text("New task")
                     .font(.Theme.smallButtonLabel)
                     .foregroundStyle(Color.Text.primary)
             }
+            .frame(width: 92, height: 92)
+            .background(
+                Rectangle()
+                    .fill(Color.Accent.brandBlueDark)
+                    .cornerRadius(DesignTokens.CornerRadius.xs)
+                    .overlay {
+                        Rectangle()
+                            .fill(Color.Accent.brandBlue)
+                            .cornerRadius(DesignTokens.CornerRadius.xs)
+                            .padding(8)
+                    }
+                    .rotationEffect(.degrees(45))
+            )
+            .floatingActionShadow()
         }
         .buttonStyle(.plain)
     }
 }
 
 #Preview {
-    ZStack {
-        Color.Background.root
-            .ignoresSafeArea()
-        
-        FloatingAddButton(action: {})
-    }
+    FloatingAddButton(action: {})
 }
 

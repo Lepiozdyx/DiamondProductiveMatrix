@@ -72,28 +72,28 @@ extension QuadrantColors {
         base: Color(hex: "#7A1518"),
         baseHighlight: Color(hex: "#A82024"),
         border: Color(hex: "#FF4B4F"),
-        pill: Color(hex: "#A82024")
+        pill: Color(hex: "#732F31")
     )
     
     static let notUrgentImportant = QuadrantColors(
         base: Color(hex: "#005C7A"),
         baseHighlight: Color(hex: "#007FA5"),
         border: Color(hex: "#00C3FF"),
-        pill: Color(hex: "#007FA5")
+        pill: Color(hex: "#04657E")
     )
     
     static let urgentNotImportant = QuadrantColors(
         base: Color(hex: "#8A6B00"),
         baseHighlight: Color(hex: "#B88C00"),
         border: Color(hex: "#FFD93B"),
-        pill: Color(hex: "#B88C00")
+        pill: Color(hex: "#AD9E28")
     )
     
     static let notUrgentNotImportant = QuadrantColors(
         base: Color(hex: "#5F6166"),
         baseHighlight: Color(hex: "#7A7D82"),
         border: Color(hex: "#D3D4D6"),
-        pill: Color(hex: "#7A7D82")
+        pill: Color(hex: "#727274")
     )
 }
 
