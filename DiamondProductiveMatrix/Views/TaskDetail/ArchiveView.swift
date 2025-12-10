@@ -42,8 +42,11 @@ struct ArchiveView: View {
         .navigationBarBackButtonHidden(true)
         .toolbar {
             ToolbarItem(placement: .navigationBarLeading) {
-                DiamondButton(icon: "chevron.left") {
+                Button {
                     dismiss()
+                } label: {
+                    Image(systemName: "chevron.left")
+                        .font(.Theme.smallButtonLabel)
                 }
             }
         }
@@ -59,7 +62,7 @@ struct ArchiveTaskItemView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: DesignTokens.Spacing.md) {
             Text(task.title)
-                .font(.Theme.pillLabel)
+                .font(.Theme.body)
                 .foregroundStyle(Color.Text.onAccent)
                 .lineLimit(nil)
                 .fixedSize(horizontal: false, vertical: true)
@@ -67,21 +70,12 @@ struct ArchiveTaskItemView: View {
             if let completedAt = task.completedAt {
                 Text("Completed on \(DateFormatter.taskDateFormatter.string(from: completedAt))")
                     .font(.Theme.caption)
-                    .foregroundStyle(Color.Text.muted)
-            }
-            
-            HStack {
-                Image(systemName: "checkmark.circle.fill")
-                    .font(.system(size: 14))
-                    .foregroundStyle(Color.Accent.success)
-                
-                Text("Completed")
-                    .font(.Theme.caption)
-                    .foregroundStyle(Color.Accent.success)
+                    .foregroundStyle(Color.Text.secondary)
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(DesignTokens.Spacing.md)
-        .background(task.quadrant.colors.baseHighlight)
+        .background(task.quadrant.colors.base)
         .cornerRadius(DesignTokens.CornerRadius.md)
     }
 }
@@ -92,28 +86,3 @@ struct ArchiveTaskItemView: View {
             .environment(TaskManager())
     }
 }
-
-#Preview("ArchiveTaskItemView") {
-    VStack(spacing: 16) {
-        ArchiveTaskItemView(
-            task: Task(
-                title: "Complete project documentation",
-                quadrant: .urgentImportant,
-                completedAt: Date(),
-                isCompleted: true
-            )
-        )
-        
-        ArchiveTaskItemView(
-            task: Task(
-                title: "Review and refactor code",
-                quadrant: .notUrgentImportant,
-                completedAt: Date().addingTimeInterval(-86400),
-                isCompleted: true
-            )
-        )
-    }
-    .padding()
-    .gradientBackground()
-}
-

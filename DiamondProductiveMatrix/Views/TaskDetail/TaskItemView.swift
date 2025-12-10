@@ -86,7 +86,7 @@ struct TaskItemView: View {
             }
         }
         .padding(DesignTokens.Spacing.md)
-        .background(task.quadrant.colors.baseHighlight)
+        .background(task.quadrant.colors.base)
         .cornerRadius(DesignTokens.CornerRadius.md)
     }
 }
