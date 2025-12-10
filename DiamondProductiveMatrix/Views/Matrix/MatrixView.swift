@@ -41,6 +41,7 @@ struct MatrixView: View {
                                         selectedQuadrant = quadrant
                                     }
                                 )
+                                .frame(minHeight: 250)
                             }
                         }
                         
