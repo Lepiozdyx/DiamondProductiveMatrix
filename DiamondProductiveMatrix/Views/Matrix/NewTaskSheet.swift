@@ -83,7 +83,7 @@ struct NewTaskSheet: View {
                 Spacer()
             }
             .padding(DesignTokens.Layout.horizontalPadding)
-            .padding(.top, DesignTokens.Layout.verticalPaddingTop)
+            .padding(.top)
         }
         .gradientBackground()
     }

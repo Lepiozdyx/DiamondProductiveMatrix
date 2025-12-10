@@ -52,8 +52,21 @@ struct QuadrantCardView: View {
                         .foregroundStyle(Color.Text.secondary)
                     
                     Image(systemName: "chevron.right")
-                        .font(.system(size: 10))
-                        .foregroundStyle(Color.Text.secondary)
+                        .font(.Theme.tabBarLabel)
+                        .foregroundStyle(Color.Text.onAccent)
+                        .frame(width: 20, height: 20)
+                        .background(
+                            Rectangle()
+                                .fill(Color.Accent.brandBlueDark)
+                                .cornerRadius(4)
+                                .overlay {
+                                    Rectangle()
+                                        .fill(Color.Accent.brandBlue)
+                                        .cornerRadius(4)
+                                        .padding(2)
+                                }
+                                .rotationEffect(.degrees(45))
+                        )
                 }
             }
             .padding(DesignTokens.Spacing.lg)

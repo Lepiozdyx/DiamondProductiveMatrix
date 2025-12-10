@@ -69,30 +69,30 @@ struct QuadrantColors {
 
 extension QuadrantColors {
     static let urgentImportant = QuadrantColors(
-        base: Color(hex: "#7A1518"),
+        base: Color(hex: "#832727").opacity(0.5),
         baseHighlight: Color(hex: "#A82024"),
-        border: Color(hex: "#FF4B4F"),
+        border: Color(hex: "#BC0505"),
         pill: Color(hex: "#732F31")
     )
     
     static let notUrgentImportant = QuadrantColors(
-        base: Color(hex: "#005C7A"),
+        base: Color(hex: "#00CCFF").opacity(0.5),
         baseHighlight: Color(hex: "#007FA5"),
-        border: Color(hex: "#00C3FF"),
+        border: Color(hex: "#00CCFF"),
         pill: Color(hex: "#04657E")
     )
     
     static let urgentNotImportant = QuadrantColors(
-        base: Color(hex: "#8A6B00"),
+        base: Color(hex: "#FFE100").opacity(0.5),
         baseHighlight: Color(hex: "#B88C00"),
-        border: Color(hex: "#FFD93B"),
+        border: Color(hex: "#FFE100"),
         pill: Color(hex: "#AD9E28")
     )
     
     static let notUrgentNotImportant = QuadrantColors(
-        base: Color(hex: "#5F6166"),
+        base: Color(hex: "#5F6166").opacity(0.7),
         baseHighlight: Color(hex: "#7A7D82"),
-        border: Color(hex: "#D3D4D6"),
+        border: Color(hex: "#FFFFFF"),
         pill: Color(hex: "#727274")
     )
 }
