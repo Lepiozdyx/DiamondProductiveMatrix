@@ -10,8 +10,8 @@ struct MatrixView: View {
     }
     
     let columns = [
-        GridItem(.flexible(minimum: 150), spacing: DesignTokens.Grid.columnSpacing),
-        GridItem(.flexible(minimum: 150), spacing: DesignTokens.Grid.columnSpacing)
+        GridItem(.flexible(), spacing: DesignTokens.Grid.columnSpacing),
+        GridItem(.flexible(), spacing: DesignTokens.Grid.columnSpacing)
     ]
     
     var body: some View {
@@ -49,6 +49,7 @@ struct MatrixView: View {
                         }
                     }
                     
+                    Spacer()
                     Spacer()
                 }
                 .padding(DesignTokens.Layout.horizontalPadding)

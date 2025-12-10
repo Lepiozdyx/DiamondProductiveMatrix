@@ -6,7 +6,7 @@ extension Color {
         static let rootAlt = Color(hex: "#101522")
         static let card = Color(hex: "#2E2E2F")
         static let cardElevated = Color(hex: "#1F232E")
-        static let input = Color(hex: "#20232D")
+        static let input = Color(hex: "#2E2E2F")
         static let tabBar = Color(hex: "#181B23")
     }
     

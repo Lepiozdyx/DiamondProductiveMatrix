@@ -22,20 +22,20 @@ struct NewTaskSheet: View {
             
             VStack(alignment: .leading, spacing: DesignTokens.Spacing.xl) {
                 HStack {
-                    DiamondButton(icon: "xmark") {
+                    DiamondButton(icon: "arrow.left") {
                         dismiss()
                     }
                     
                     Spacer()
                     
                     Text("NEW TASK")
-                        .font(.Theme.sectionSubtitle)
+                        .font(.Theme.modalScreenTitle)
                         .foregroundStyle(Color.Text.primary)
                 }
                 
                 VStack(alignment: .leading, spacing: DesignTokens.Spacing.md) {
                     Text("What needs to be done?")
-                        .font(.Theme.body)
+                        .font(.Theme.sectionSubtitle)
                         .foregroundStyle(Color.Text.secondary)
                     
                     TextEditor(text: $taskTitle)
@@ -44,19 +44,18 @@ struct NewTaskSheet: View {
                         .scrollContentBackground(.hidden)
                         .background(Color.Background.input)
                         .cornerRadius(DesignTokens.CornerRadius.sm)
-                        .frame(height: 120)
+                        .frame(height: 100)
                         .focused($isTextEditorFocused)
                 }
                 
                 VStack(alignment: .leading, spacing: DesignTokens.Spacing.md) {
                     Text("Select Priority")
-                        .font(.Theme.body)
+                        .font(.Theme.sectionSubtitle)
                         .foregroundStyle(Color.Text.secondary)
                     
                     QuadrantSelector(selectedQuadrant: $selectedQuadrant)
                 }
-                
-                Spacer()
+                .padding(.bottom, 20)
                 
                 Button(action: saveTask) {
                     Text("Save")
@@ -64,16 +63,27 @@ struct NewTaskSheet: View {
                         .foregroundStyle(Color.Text.onAccent)
                         .frame(maxWidth: .infinity)
                         .frame(height: 52)
-                        .background(isSaveEnabled ? Color.Accent.brandBlue : Color.State.disabled)
+                        .background(
+                            Rectangle()
+                                .fill(Color.Accent.brandBlueDark)
+                                .cornerRadius(DesignTokens.CornerRadius.xs)
+                                .overlay {
+                                    Rectangle()
+                                        .fill(Color.Accent.brandBlue)
+                                        .cornerRadius(DesignTokens.CornerRadius.xs)
+                                        .padding(6)
+                                }
+                        )
                         .cornerRadius(DesignTokens.CornerRadius.md)
                         .cardShadow()
                 }
                 .disabled(!isSaveEnabled)
                 .buttonStyle(.plain)
+                
+                Spacer()
             }
             .padding(DesignTokens.Layout.horizontalPadding)
             .padding(.top, DesignTokens.Layout.verticalPaddingTop)
-            .padding(.bottom, DesignTokens.Layout.verticalPaddingBottom)
         }
         .gradientBackground()
     }
