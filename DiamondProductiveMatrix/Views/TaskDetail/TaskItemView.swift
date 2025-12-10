@@ -8,14 +8,14 @@ struct TaskItemView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: DesignTokens.Spacing.md) {
             Text(task.title)
-                .font(.Theme.pillLabel)
+                .font(.Theme.body)
                 .foregroundStyle(Color.Text.onAccent)
                 .lineLimit(nil)
                 .fixedSize(horizontal: false, vertical: true)
             
             Text("Created on \(DateFormatter.taskDateFormatter.string(from: task.createdAt))")
-                .font(.Theme.caption)
-                .foregroundStyle(Color.Text.muted)
+                .font(.Theme.pillLabel)
+                .foregroundStyle(Color.Text.secondary)
             
             Rectangle()
                 .frame(maxWidth: .infinity)
@@ -23,24 +23,64 @@ struct TaskItemView: View {
             
             HStack(spacing: DesignTokens.Spacing.sm) {
                 Button(action: onMove) {
-                    Text("Move task")
-                        .font(.Theme.smallButtonLabel)
-                        .foregroundStyle(Color.Accent.brandBlue)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, DesignTokens.Spacing.sm)
-                        .background(Color.Background.cardElevated)
-                        .cornerRadius(DesignTokens.CornerRadius.sm)
+                    HStack(spacing: 2) {
+                        Text("Move task")
+                            .font(.Theme.smallButtonLabel)
+                            .foregroundStyle(Color.Text.primary)
+                            .frame(maxWidth: .infinity)
+                        
+                        Image(systemName: "chevron.right")
+                            .font(.Theme.tabBarLabel)
+                            .foregroundStyle(Color.Text.onAccent)
+                            .frame(width: 15, height: 15)
+                            .background(
+                                Rectangle()
+                                    .fill(Color.Accent.brandBlueDark)
+                                    .cornerRadius(4)
+                                    .overlay {
+                                        Rectangle()
+                                            .fill(Color.Accent.brandBlue)
+                                            .cornerRadius(2)
+                                            .padding(2)
+                                    }
+                                    .rotationEffect(.degrees(45))
+                            )
+                    }
+                    .padding(DesignTokens.Spacing.sm)
+                    .background(.ultraThinMaterial)
+                    .cornerRadius(DesignTokens.CornerRadius.sm)
                 }
                 .buttonStyle(.plain)
                 
+                Spacer()
+                
                 Button(action: onComplete) {
-                    Text("Complete task")
-                        .font(.Theme.smallButtonLabel)
-                        .foregroundStyle(Color.Accent.brandBlue)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, DesignTokens.Spacing.sm)
-                        .background(Color.Background.cardElevated)
-                        .cornerRadius(DesignTokens.CornerRadius.sm)
+                    HStack(spacing: 2) {
+                        Text("Complete task")
+                            .font(.Theme.smallButtonLabel)
+                            .foregroundStyle(Color.Text.primary)
+                            .frame(maxWidth: .infinity)
+                        
+                        Image(systemName: "chevron.right")
+                            .font(.Theme.tabBarLabel)
+                            .foregroundStyle(Color.Text.onAccent)
+                            .frame(width: 15, height: 15)
+                            .background(
+                                Rectangle()
+                                    .fill(Color.Accent.brandBlueDark)
+                                    .cornerRadius(4)
+                                    .overlay {
+                                        Rectangle()
+                                            .fill(Color.Accent.brandBlue)
+                                            .cornerRadius(2)
+                                            .padding(2)
+                                    }
+                                    .rotationEffect(.degrees(45))
+                            )
+                    }
+                    .padding(DesignTokens.Spacing.sm)
+                    .background(.ultraThinMaterial)
+                    .cornerRadius(DesignTokens.CornerRadius.sm)
                 }
                 .buttonStyle(.plain)
             }
