@@ -54,8 +54,11 @@ struct TaskListView: View {
         .navigationBarBackButtonHidden(true)
         .toolbar {
             ToolbarItem(placement: .navigationBarLeading) {
-                DiamondButton(icon: "chevron.left") {
+                Button {
                     dismiss()
+                } label: {
+                    Image(systemName: "chevron.left")
+                        .font(.Theme.smallButtonLabel)
                 }
             }
             
@@ -63,7 +66,6 @@ struct TaskListView: View {
                 Button(action: { showingArchive = true }) {
                     Text("Archive")
                         .font(.Theme.smallButtonLabel)
-                        .foregroundStyle(Color.Accent.brandBlue)
                 }
             }
         }
@@ -83,6 +85,7 @@ struct TaskListView: View {
         } message: {
             if let task = selectedTask {
                 Text("Move '\(task.title)' to another quadrant")
+                    .font(.Theme.smallButtonLabel)
             }
         }
         .navigationDestination(isPresented: $showingArchive) {

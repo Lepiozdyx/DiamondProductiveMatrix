@@ -17,6 +17,10 @@ struct TaskItemView: View {
                 .font(.Theme.caption)
                 .foregroundStyle(Color.Text.muted)
             
+            Rectangle()
+                .frame(maxWidth: .infinity)
+                .frame(height: 1)
+            
             HStack(spacing: DesignTokens.Spacing.sm) {
                 Button(action: onMove) {
                     Text("Move task")
@@ -62,6 +66,5 @@ struct TaskItemView: View {
         )
     }
     .padding()
-    .gradientBackground()
 }
 

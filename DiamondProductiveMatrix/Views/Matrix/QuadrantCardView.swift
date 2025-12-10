@@ -24,14 +24,13 @@ struct QuadrantCardView: View {
                         .foregroundStyle(quadrant.colors.border)
                     
                     Text(quadrant.title)
-                        .font(.Theme.sectionSubtitle)
+                        .font(.Theme.caption)
                         .foregroundStyle(Color.Text.primary)
-                        .lineLimit(1)
                 }
                 
                 Text(quadrant.description)
                     .font(.Theme.caption)
-                    .foregroundStyle(Color.Text.muted)
+                    .foregroundStyle(Color.Text.secondary)
                     .lineLimit(2)
                     .fixedSize(horizontal: false, vertical: true)
                 
