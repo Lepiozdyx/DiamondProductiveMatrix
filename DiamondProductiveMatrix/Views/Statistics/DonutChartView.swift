@@ -35,20 +35,15 @@ struct DonutChartView: View {
                 ForEach(Quadrant.allCases) { quadrant in
                     Button(action: { onQuadrantTap(quadrant) }) {
                         HStack(spacing: DesignTokens.Spacing.sm) {
-                            Circle()
-                                .fill(quadrant.colors.border)
-                                .frame(width: 12, height: 12)
+                            Image(quadrant.icon)
+                                .resizable()
+                                .scaledToFit()
+                                .frame(height: 25)
+                                .foregroundStyle(quadrant.colors.border)
                             
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(quadrant.title)
-                                    .font(.Theme.caption)
-                                    .foregroundStyle(Color.Text.secondary)
-                                    .lineLimit(1)
-                                
-                                Text("\(statistics.byQuadrant[quadrant] ?? 0)")
-                                    .font(.Theme.pillLabel)
-                                    .foregroundStyle(Color.Text.primary)
-                            }
+                            Text(quadrant.title)
+                                .font(.Theme.pillLabel)
+                                .foregroundStyle(Color.Text.secondary)
                             
                             Spacer()
                         }
@@ -89,6 +84,5 @@ struct DonutChartView: View {
         onQuadrantTap: { _ in }
     )
     .padding()
-    .gradientBackground()
 }
 
