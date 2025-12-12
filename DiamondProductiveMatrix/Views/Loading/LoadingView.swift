@@ -10,25 +10,19 @@ struct LoadingView: View {
                 .ignoresSafeArea()
                 .blur(radius: 10, opaque: true)
             
-            VStack {
-                Spacer()
-                
-                Image(.diamond)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(height: 250)
-                
-                Spacer()
-                
-                ProgressView()
-                    .scaleEffect(1.5)
-                    .colorInvert()
-                    .padding(.bottom)
-            }
+            Image(.diamond)
+                .resizable()
+                .scaledToFit()
+                .frame(height: 250)
+                .scaleEffect(0.9 + (loading * 0.1))
+            
+            ProgressView()
+                .scaleEffect(1.5)
+                .offset(y: -5)
             
         }
         .onAppear {
-            withAnimation(.linear(duration: 1)) {
+            withAnimation(.easeInOut(duration: 0.8).repeatForever(autoreverses: true)) {
                 loading = 1
             }
         }
