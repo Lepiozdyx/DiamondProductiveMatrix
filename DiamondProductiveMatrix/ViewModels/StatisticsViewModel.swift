@@ -7,9 +7,18 @@ class StatisticsViewModel {
     var period: StatisticsPeriod = .week
     var selectedQuadrant: Quadrant?
     private let statisticsManager = StatisticsManager()
+    private let tipsManager = TipsManager()
     
     init(taskManager: TaskManager) {
         self.taskManager = taskManager
+    }
+    
+    var hasCompletedTasks: Bool {
+        statistics().totalCompleted > 0
+    }
+    
+    var currentTip: Tip? {
+        tipsManager.getTip(for: statistics().totalCompleted)
     }
     
     func statistics() -> TaskStatistics {

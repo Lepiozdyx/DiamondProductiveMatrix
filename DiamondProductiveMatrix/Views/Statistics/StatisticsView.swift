@@ -25,6 +25,10 @@ struct StatisticsView: View {
                     
                     SegmentControl(selectedPeriod: $viewModel.period)
                     
+                    if viewModel.hasCompletedTasks, let tip = viewModel.currentTip {
+                        TipOfTheDayView(tip: tip)
+                    }
+                    
                     VStack(alignment: .leading, spacing: DesignTokens.Spacing.md) {
                         Text("Completed Tasks")
                             .font(.Theme.sectionSubtitle)
