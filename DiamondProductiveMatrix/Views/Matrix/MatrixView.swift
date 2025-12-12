@@ -16,45 +16,44 @@ struct MatrixView: View {
     
     var body: some View {
         NavigationStack {
-            ZStack {
-                VStack(alignment: .leading, spacing: DesignTokens.Spacing.xl) {
-                    VStack(alignment: .leading, spacing: DesignTokens.Spacing.sm) {
-                        Text("MATRIX")
-                            .font(.Theme.screenTitle)
-                            .foregroundStyle(Color.Accent.brandYellow)
-                            .textCase(.uppercase)
+            ScrollView {
+                ZStack {
+                    VStack(alignment: .leading, spacing: DesignTokens.Spacing.xl) {
+                        VStack(alignment: .leading, spacing: DesignTokens.Spacing.sm) {
+                            Text("MATRIX")
+                                .font(.Theme.screenTitle)
+                                .foregroundStyle(Color.Accent.brandYellow)
+                                .textCase(.uppercase)
+                            
+                            Text("Manage tasks by urgency and importance")
+                                .font(.Theme.body)
+                                .foregroundStyle(Color.Text.secondary)
+                        }
                         
-                        Text("Manage tasks by urgency and importance")
-                            .font(.Theme.body)
-                            .foregroundStyle(Color.Text.secondary)
-                    }
-                    
-                    Spacer()
-                    
-                    ZStack {
-                        LazyVGrid(columns: columns, spacing: DesignTokens.Grid.rowSpacing) {
-                            ForEach(Quadrant.allCases) { quadrant in
-                                QuadrantCardView(
-                                    quadrant: quadrant,
-                                    tasks: viewModel.recentTasks(for: quadrant),
-                                    onTap: {
-                                        selectedQuadrant = quadrant
-                                    }
-                                )
-                                .frame(minHeight: 250)
+                        ZStack {
+                            LazyVGrid(columns: columns, spacing: DesignTokens.Grid.rowSpacing) {
+                                ForEach(Quadrant.allCases) { quadrant in
+                                    QuadrantCardView(
+                                        quadrant: quadrant,
+                                        tasks: viewModel.recentTasks(for: quadrant),
+                                        onTap: {
+                                            selectedQuadrant = quadrant
+                                        }
+                                    )
+                                    .frame(minHeight: 250)
+                                }
+                            }
+                            
+                            FloatingAddButton {
+                                viewModel.showingNewTask = true
                             }
                         }
-                        
-                        FloatingAddButton {
-                            viewModel.showingNewTask = true
-                        }
+                        .padding(.top)
                     }
-                    
-                    Spacer()
-                    Spacer()
+                    .padding(DesignTokens.Layout.horizontalPadding)
                 }
-                .padding(DesignTokens.Layout.horizontalPadding)
             }
+            .scrollIndicators(.hidden)
             .gradientBackground()
             .sheet(isPresented: $viewModel.showingNewTask) {
                 NewTaskSheet()
